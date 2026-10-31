@@ -18,6 +18,7 @@ declare -A css_themes=(
 
 default_theme="gfm"
 current_theme="$default_theme"
+macos_browser="Google Chrome"
 css_cache_dir="$HOME/.cache/md-preview"
 
 help_text="
@@ -25,6 +26,7 @@ Usage: md-preview [OPTIONS] file.md
 
 Options:
   -t, --theme THEME    Set CSS theme
+  -s, --safari         Use Safari on macOS (default: Chrome)
   -c, --clear-cache    Clear CSS cache
   -l, --list-themes    List available themes
 "
@@ -131,7 +133,7 @@ open_html() {
         cmd.exe /c start "$windows_file" 2>/dev/null
     elif [[ "$OSTYPE" == "darwin"* ]]; then
         # macOS
-        open -a "Safari" "$output_file"
+        open -a "$macos_browser" "$output_file"
     else
         # Linux / BSD
         if command -v xdg-open &>/dev/null; then
@@ -182,6 +184,10 @@ parse_arguments() {
             -l|--list-themes)
                 list_themes
                 exit 0
+                ;;
+            -s|--safari)
+                macos_browser="Safari"
+                shift
                 ;;
             -*)
                 echo "Error: Unknown option $1"

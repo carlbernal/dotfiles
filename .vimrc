@@ -77,7 +77,7 @@ set pumheight=6
 set laststatus=2
 set synmaxcol=200
 set shortmess+=WcCI
-let &fillchars .= ',eob: '
+let &fillchars .= ',eob: ,vert: '
 
 set hlsearch
 set incsearch
@@ -322,7 +322,6 @@ augroup END
 
 if has('gui_running')
   set belloff=all
-  set guicursor=a:blinkon0
   set guifont=Hack:h15
   set guioptions=egmt " Removes scrollbars
   set linespace=3

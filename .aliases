@@ -1,4 +1,4 @@
-alias v="vim"
+alias v="mvim"
 
 _eza_ignore_patterns() {
   [[ -f ~/.ignore ]] || return 0
