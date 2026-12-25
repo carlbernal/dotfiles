@@ -1,15 +1,14 @@
 # Hide all hidden files and dotfolders
 .*/*
 
-# macOS default home directories to hide
-Library/
-Applications/
-System/
-Movies/
+# default home directories to hide
 Music/
 Pictures/
 Public/
+Templates/
+Videos/
 Documents/
+snap/
 
 # Third-party / Language builds
 go/

@@ -33,10 +33,6 @@ call plug#end()
 " Environment
 " ============================================================================
 
-if has('gui_running')
-  let $PATH = '/opt/homebrew/bin:' . $PATH
-endif
-
 let g:fd_cmd = executable('fd') ? 'fd' : executable('fdfind') ? 'fdfind' : ''
 
 let g:file_list_cmd = empty(g:fd_cmd)
@@ -315,19 +311,6 @@ augroup CustomAutocmds
 
   autocmd ColorScheme * call ApplyCustomHighlights()
 augroup END
-
-" ============================================================================
-" MacVim
-" ============================================================================
-
-if has('gui_running')
-  set belloff=all
-  set guifont=Hack:h15
-  set guioptions=egmt " Removes scrollbars
-  set linespace=3
-  set title
-  let &titlestring = '%{getcwd()}'
-endif
 
 " ============================================================================
 " Custom Mappings
