@@ -33,11 +33,40 @@ call plug#end()
 " Environment
 " ============================================================================
 
-let g:fd_cmd = executable('fd') ? 'fd' : executable('fdfind') ? 'fdfind' : ''
+let g:fd_cmd = executable('fd') ? 'fd'
+      \ : executable('fdfind') ? 'fdfind'
+      \ : ''
 
-let g:file_list_cmd = empty(g:fd_cmd)
-      \ ? "find . -type f -not -path '*/.git/*' -not -path '*/.hg/*'"
-      \ : g:fd_cmd . ' --type f --exclude .git --exclude .hg'
+let g:file_list_cmd = !empty(g:fd_cmd)
+      \ ? g:fd_cmd . ' --type f --exclude .git --exclude .hg'
+      \ : executable('find')
+      \   ? "find . -type f -not -path '*/.git/*' -not -path '*/.hg/*'"
+      \   : ''
+
+let g:has_rg     = executable('rg')
+let g:has_fzy    = executable('fzy')
+let g:has_mallet = executable('mallet')
+
+" ============================================================================
+" ALE - Custom Linters & Fixers
+" ============================================================================
+
+if g:has_mallet
+  function! MalletFix(buffer) abort
+    return {
+          \ 'command': 'mallet --fix --no-color %t',
+          \ 'read_temporary_file': 1,
+          \ }
+  endfunction
+
+  call ale#linter#Define('lisp', {
+        \ 'name': 'mallet',
+        \ 'executable': 'mallet',
+        \ 'command': 'mallet --format line --no-color %s',
+        \ 'callback': 'ale#handlers#unix#HandleAsWarning',
+        \ 'output_stream': 'both',
+        \ })
+endif
 
 " ============================================================================
 " Options
@@ -80,7 +109,7 @@ set incsearch
 set ignorecase
 set smartcase
 
-if executable('rg')
+if g:has_rg
   let &grepprg = 'rg --vimgrep --smart-case --hidden --glob=!.git --glob=!.hg'
   set grepformat=%f:%l:%c:%m
 endif
@@ -126,6 +155,7 @@ let g:ale_echo_msg_format = ''
 let g:ale_linters = {
       \ 'c': ['cppcheck'],
       \ 'cpp': ['cppcheck'],
+      \ 'lisp': g:has_mallet ? ['mallet'] : [],
       \ 'python': ['ruff'],
       \ 'sh': ['shellcheck'],
       \ }
@@ -136,6 +166,7 @@ let g:ale_fixers = {
       \ 'c': ['clang-format'],
       \ 'cpp': ['clang-format'],
       \ 'json': ['jq'],
+      \ 'lisp': g:has_mallet ? ['MalletFix'] : [],
       \ 'python': ['ruff_format'],
       \ 'sh': ['shfmt'],
       \ }
@@ -325,7 +356,7 @@ nnoremap <c-u> <nop>
 nnoremap <c-x> :Bdelete<cr>
 nnoremap <c-d> :call DeleteOtherBuffers()<cr>
 
-if executable('fzy')
+if g:has_fzy && !empty(g:file_list_cmd)
   nnoremap <c-p> :call FzyCommand(g:file_list_cmd, ':e')<cr>
 endif
 

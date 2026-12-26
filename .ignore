@@ -11,6 +11,7 @@ Documents/
 snap/
 
 # Third-party / Language builds
+quicklisp/
 go/
 **/node_modules/
 **/.venv/
