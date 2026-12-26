@@ -1,6 +1,9 @@
 # Exit if not running interactively
 [[ $- != *i* ]] && return
 
+# Put prompt in new line
+PS1='\u@\h:\w\n\$ '
+
 # PATH
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$PATH:$HOME/.scripts"
