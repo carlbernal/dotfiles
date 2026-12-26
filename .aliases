@@ -1,4 +1,6 @@
 alias v="vim"
+alias work='tmux new-session -A -s work'
+
 alias fd="fdfind"
 
 _eza_ignore_patterns() {
